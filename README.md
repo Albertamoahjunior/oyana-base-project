@@ -1,73 +1,70 @@
-# React + TypeScript + Vite
+# oyana-base-project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React app for managing users (list, create, view, edit, delete) with a ReqRes-compatible API, theme toggle, and toast notifications.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19, TypeScript, Vite 7
+- TanStack React Query (data fetching and cache)
+- Tailwind CSS 4, Lucide React, Sonner (toasts)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Paginated user list with loading and error states
+- Create, view (modal), edit, and delete users
+- Light/dark theme toggle (persisted)
+- Toast feedback for success and error
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js 18+
+- [pnpm](https://pnpm.io/) (project uses `pnpm-lock.yaml`)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. Clone the repo and install dependencies:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+   ```bash
+   pnpm install
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Set up environment variables. Copy `.env.example` to `.env` and adjust if needed:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+   - **`VITE_SERVICE_API_URL`** – Optional. Defaults to `https://reqres.in/api`.
+   - **`VITE_SERVICE_API_KEY`** – Optional. If set, sent as `x-api-key` header.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+3. Run the dev server:
+
+   ```bash
+   pnpm dev
+   ```
+
+4. Build for production:
+
+   ```bash
+   pnpm build
+   ```
+
+5. Preview the production build locally:
+
+   ```bash
+   pnpm preview
+   ```
+
+## Scripts
+
+| Command        | Description                          |
+| -------------- | ------------------------------------ |
+| `pnpm dev`     | Start the development server         |
+| `pnpm build`   | Typecheck and production build       |
+| `pnpm lint`    | Run ESLint                           |
+| `pnpm preview` | Serve the production build locally  |
+
+## Project structure
+
+- **`src/components/`** – Reusable UI components (UserList, modals, Button, Input, etc.)
+- **`src/hooks/`** – Custom hooks (useUser, useTheme)
+- **`src/services/`** – API client (user.service)
+- **`src/types/`** – TypeScript types
+
+Linting is configured with ESLint and TypeScript; see `eslint.config.js` for the setup.
