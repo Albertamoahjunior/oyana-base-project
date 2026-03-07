@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Trash2 } from 'lucide-react'
 import { Button } from './Button'
 import { Skeleton } from './Skeleton'
 import type { User } from '../types/user'
@@ -147,23 +147,33 @@ export function UserList({
         </table>
       </div>
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-4 mt-6">
+        <div className="flex items-center justify-start gap-2 mt-6">
           <Button
             variant="secondary"
             disabled={page <= 1}
             onClick={() => setPage(page - 1)}
+            aria-label="Previous"
           >
-            Previous
+            <ChevronLeft size={20} />
           </Button>
-          <span className="text-sm text-gray-500 dark:text-gray-400">
-            Page {page} of {totalPages}
-          </span>
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+            <Button
+              key={p}
+              variant={p === page ? 'primary' : 'secondary'}
+              onClick={() => setPage(p)}
+              aria-label={`Page ${p}`}
+              aria-current={p === page ? 'page' : undefined}
+            >
+              {p}
+            </Button>
+          ))}
           <Button
             variant="secondary"
             disabled={page >= totalPages}
             onClick={() => setPage(page + 1)}
+            aria-label="Next"
           >
-            Next
+            <ChevronRight size={20} />
           </Button>
         </div>
       )}
