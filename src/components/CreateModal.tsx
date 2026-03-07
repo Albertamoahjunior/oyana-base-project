@@ -38,10 +38,10 @@ export function CreateModal({ open, onClose, onSubmit }: CreateModalProps) {
       onClick={handleClose}
     >
       <div
-        className="bg-gray-900 border border-gray-700 rounded-xl p-6 min-w-[320px] max-w-[90vw] shadow-xl"
+        className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 min-w-[320px] max-w-[90vw] shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="m-0 mb-4 text-xl font-semibold text-gray-100">Add user</h2>
+        <h2 className="m-0 mb-4 text-xl font-semibold text-gray-900 dark:text-gray-100">Add user</h2>
         <form onSubmit={handleSubmit}>
           <Input
             label="First name"

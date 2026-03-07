@@ -32,7 +32,7 @@ function EditForm({
 
   return (
     <>
-      <h2 className="m-0 mb-4 text-xl font-semibold text-gray-100">Edit user</h2>
+      <h2 className="m-0 mb-4 text-xl font-semibold text-gray-900 dark:text-gray-100">Edit user</h2>
       <form onSubmit={handleSubmit}>
         <Input
           label="First name"
@@ -77,7 +77,7 @@ export function EditModal({ open, user, onClose, onSubmit }: EditModalProps) {
       onClick={onClose}
     >
       <div
-        className="bg-gray-900 border border-gray-700 rounded-xl p-6 min-w-[320px] max-w-[90vw] shadow-xl"
+        className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 min-w-[320px] max-w-[90vw] shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <EditForm key={user.id} user={user} onClose={onClose} onSubmit={onSubmit} />

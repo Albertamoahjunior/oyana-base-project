@@ -24,11 +24,11 @@ export function DeleteDialog({ open, user, onClose, onConfirm }: DeleteDialogPro
       onClick={onClose}
     >
       <div
-        className="bg-gray-900 border border-gray-700 rounded-xl p-6 min-w-[280px] max-w-[90vw] shadow-xl"
+        className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-6 min-w-[280px] max-w-[90vw] shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="m-0 mb-4 text-xl font-semibold text-gray-100">Delete user</h2>
-        <p className="m-0 mb-5 text-gray-400">Delete {displayName}?</p>
+        <h2 className="m-0 mb-4 text-xl font-semibold text-gray-900 dark:text-gray-100">Delete user</h2>
+        <p className="m-0 mb-5 text-gray-600 dark:text-gray-400">Delete {displayName}?</p>
         <div className="flex gap-3 justify-end">
           <Button variant="secondary" onClick={onClose}>
             Cancel

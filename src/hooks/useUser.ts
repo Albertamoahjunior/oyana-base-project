@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
 import * as userService from '../services/user.service'
 import type { User } from '../types/user'
 import type { CreateUserPayload, UpdateUserPayload } from '../types/user'
@@ -27,6 +28,10 @@ export function useUser() {
           data: [createdUser, ...old.data],
         }
       })
+      toast.success('User created')
+    },
+    onError: (error) => {
+      toast.error(error instanceof Error ? error.message : String(error))
     },
   })
 
@@ -43,6 +48,10 @@ export function useUser() {
           ),
         }
       })
+      toast.success('User updated')
+    },
+    onError: (error) => {
+      toast.error(error instanceof Error ? error.message : String(error))
     },
   })
 
@@ -53,6 +62,10 @@ export function useUser() {
         if (!old) return old
         return { ...old, data: old.data.filter((u) => u.id !== deletedId) }
       })
+      toast.success('User deleted')
+    },
+    onError: (error) => {
+      toast.error(error instanceof Error ? error.message : String(error))
     },
   })
 

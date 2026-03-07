@@ -33,7 +33,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   return res.json()
 }
 
-export async function fetchUsers(page: number, perPage = 6): Promise<ListResponse> {
+export async function fetchUsers(page: number, perPage = 10): Promise<ListResponse> {
   return request<ListResponse>(`?page=${page}&per_page=${perPage}`)
 }
 

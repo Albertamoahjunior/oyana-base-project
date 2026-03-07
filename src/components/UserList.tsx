@@ -10,11 +10,11 @@ const USER_LIST_SKELETON_ROWS = 6
 function UserListSkeleton() {
   return (
     <div className="w-full max-w-3xl mx-auto">
-      <div className="flex flex-col rounded-lg border border-gray-700 overflow-hidden bg-gray-900">
+      <div className="flex flex-col rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden bg-white dark:bg-gray-900">
         {Array.from({ length: USER_LIST_SKELETON_ROWS }).map((_, i) => (
           <div
             key={i}
-            className="flex items-center gap-4 px-4 py-3 border-b border-gray-700 last:border-b-0"
+            className="flex items-center gap-4 px-4 py-3 border-b border-gray-200 dark:border-gray-700 last:border-b-0"
           >
             <Skeleton circle className="w-10 h-10 shrink-0" />
             <Skeleton className="h-4 flex-1 max-w-[140px]" />
@@ -81,21 +81,21 @@ export function UserList({
   if (error) {
     return (
       <div className="py-8 text-center">
-        <p className="text-red-400">{error}</p>
+        <p className="text-red-600 dark:text-red-400">{error}</p>
       </div>
     )
   }
 
   return (
     <div className="w-full max-w-3xl mx-auto">
-      <div className="flex flex-col rounded-lg border border-gray-700 overflow-hidden bg-gray-900">
+      <div className="flex flex-col rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden bg-white dark:bg-gray-900">
         {users.map((user) => {
           const displayName = `${user.first_name} ${user.last_name}`.trim() || user.email
           const isMenuOpen = menuOpenForId === user.id
           return (
             <div
               key={user.id}
-              className="flex items-center gap-4 px-4 py-3 border-b border-gray-700 last:border-b-0 bg-gray-900 hover:bg-gray-800/80 cursor-pointer transition-colors"
+              className="flex items-center gap-4 px-4 py-3 border-b border-gray-200 dark:border-gray-700 last:border-b-0 bg-white dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-800/80 cursor-pointer transition-colors"
               onClick={() => setUserToView(user)}
             >
               <img
@@ -103,8 +103,8 @@ export function UserList({
                 alt={displayName}
                 className="w-10 h-10 rounded-full object-cover shrink-0"
               />
-              <span className="font-medium flex-1 min-w-0 truncate text-gray-100">{displayName}</span>
-              <span className="text-gray-400 text-sm flex-1 min-w-0 truncate">{user.email}</span>
+              <span className="font-medium flex-1 min-w-0 truncate text-gray-900 dark:text-gray-100">{displayName}</span>
+              <span className="text-gray-500 dark:text-gray-400 text-sm flex-1 min-w-0 truncate">{user.email}</span>
               <div
                 className="relative shrink-0"
                 onClick={(e) => e.stopPropagation()}
@@ -112,7 +112,7 @@ export function UserList({
                 <button
                   ref={isMenuOpen ? triggerRef : null}
                   type="button"
-                  className="flex items-center justify-center w-8 h-8 rounded-md border-0 bg-transparent text-gray-400 hover:bg-gray-700 transition-colors"
+                  className="flex items-center justify-center w-8 h-8 rounded-md border-0 bg-transparent text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
                   onClick={(e) => {
                     e.stopPropagation()
                     setMenuOpenForId(isMenuOpen ? null : user.id)
@@ -126,13 +126,13 @@ export function UserList({
                   createPortal(
                     <div
                       ref={menuRef}
-                      className="fixed min-w-[120px] bg-gray-800 border border-gray-600 rounded-lg shadow-xl z-[100] overflow-hidden"
+                      className="fixed min-w-[120px] bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-xl z-[100] overflow-hidden"
                       style={{ top: menuPosition.top, left: menuPosition.left }}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <button
                         type="button"
-                        className="flex items-center gap-2 w-full px-3 py-2.5 text-left text-sm border-0 bg-transparent text-gray-200 hover:bg-gray-700 transition-colors"
+                        className="flex items-center gap-2 w-full px-3 py-2.5 text-left text-sm border-0 bg-transparent text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                         onClick={() => {
                           setUserToEdit(user)
                           setUserToView(null)
@@ -144,7 +144,7 @@ export function UserList({
                       </button>
                       <button
                         type="button"
-                        className="flex items-center gap-2 w-full px-3 py-2.5 text-left text-sm border-0 bg-transparent text-red-400 hover:bg-gray-700 transition-colors"
+                        className="flex items-center gap-2 w-full px-3 py-2.5 text-left text-sm border-0 bg-transparent text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                         onClick={() => {
                           setUserToDelete(user)
                           setMenuOpenForId(null)
@@ -170,7 +170,7 @@ export function UserList({
           >
             Previous
           </Button>
-          <span className="text-sm text-gray-400">
+          <span className="text-sm text-gray-500 dark:text-gray-400">
             Page {page} of {totalPages}
           </span>
           <Button
