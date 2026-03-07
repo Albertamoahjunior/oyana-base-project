@@ -89,6 +89,10 @@ function App() {
         open={!!userToView}
         user={userToView}
         onClose={() => setUserToView(null)}
+        onEdit={(user) => {
+          setUserToEdit(user)
+          setUserToView(null)
+        }}
       />
       <CreateModal
         open={createModalOpen}

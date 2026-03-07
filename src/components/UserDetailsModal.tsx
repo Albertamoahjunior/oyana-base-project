@@ -5,9 +5,10 @@ interface UserDetailsModalProps {
   open: boolean
   user: User | null
   onClose: () => void
+  onEdit?: (user: User) => void
 }
 
-export function UserDetailsModal({ open, user, onClose }: UserDetailsModalProps) {
+export function UserDetailsModal({ open, user, onClose, onEdit }: UserDetailsModalProps) {
   if (!open || !user) return null
 
   const displayName = `${user.first_name} ${user.last_name}`.trim() || '—'
@@ -32,6 +33,11 @@ export function UserDetailsModal({ open, user, onClose }: UserDetailsModalProps)
           <p className="m-0 text-gray-600 dark:text-gray-400 text-sm">{user.email}</p>
         </div>
         <div className="flex gap-3 justify-end">
+          {onEdit && (
+            <Button variant="secondary" onClick={() => onEdit(user)}>
+              Edit
+            </Button>
+          )}
           <Button variant="primary" onClick={onClose}>
             Close
           </Button>
