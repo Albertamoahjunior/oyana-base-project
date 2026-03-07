@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import * as userService from '../services/user.service'
 import type { User } from '../types/user'
 import type { CreateUserPayload, UpdateUserPayload } from '../types/user'
+import type { ListResponse } from '../types/user'
 
 export function useUser() {
   const queryClient = useQueryClient()
@@ -18,23 +19,40 @@ export function useUser() {
 
   const createMutation = useMutation({
     mutationFn: userService.createUser,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['users'] })
+    onSuccess: (createdUser) => {
+      queryClient.setQueryData<ListResponse>(['users', page], (old) => {
+        if (!old) return old
+        return {
+          ...old,
+          data: [createdUser, ...old.data],
+        }
+      })
     },
   })
 
   const updateMutation = useMutation({
     mutationFn: ({ id, payload }: { id: number; payload: UpdateUserPayload }) =>
       userService.updateUser(id, payload),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['users'] })
+    onSuccess: (response, { id }) => {
+      queryClient.setQueryData<ListResponse>(['users', page], (old) => {
+        if (!old) return old
+        return {
+          ...old,
+          data: old.data.map((u) =>
+            u.id === id ? { ...u, first_name: response.first_name, last_name: response.last_name, email: response.email } : u
+          ),
+        }
+      })
     },
   })
 
   const deleteMutation = useMutation({
     mutationFn: userService.deleteUser,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['users'] })
+    onSuccess: (_, deletedId) => {
+      queryClient.setQueryData<ListResponse>(['users', page], (old) => {
+        if (!old) return old
+        return { ...old, data: old.data.filter((u) => u.id !== deletedId) }
+      })
     },
   })
 

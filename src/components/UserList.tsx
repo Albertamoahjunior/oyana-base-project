@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { MoreVertical, Pencil, Trash2 } from 'lucide-react'
 import { Button } from './Button'
 import { Skeleton } from './Skeleton'
@@ -50,13 +51,24 @@ export function UserList({
   setUserToDelete,
 }: UserListProps) {
   const [menuOpenForId, setMenuOpenForId] = useState<number | null>(null)
+  const [menuPosition, setMenuPosition] = useState<{ top: number; left: number } | null>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (menuOpenForId === null) return
+    const btn = triggerRef.current
+    if (!btn) return
+    const rect = btn.getBoundingClientRect()
+    setMenuPosition({ top: rect.bottom + 4, left: rect.right - 120 })
+  }, [menuOpenForId])
+
+  useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
-        setMenuOpenForId(null)
-      }
+      const target = e.target as Node
+      const inTrigger = triggerRef.current?.contains(target)
+      const inMenu = menuRef.current?.contains(target)
+      if (!inTrigger && !inMenu) setMenuOpenForId(null)
     }
     document.addEventListener('click', handleClickOutside)
     return () => document.removeEventListener('click', handleClickOutside)
@@ -95,10 +107,10 @@ export function UserList({
               <span className="text-gray-400 text-sm flex-1 min-w-0 truncate">{user.email}</span>
               <div
                 className="relative shrink-0"
-                ref={isMenuOpen ? menuRef : null}
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
+                  ref={isMenuOpen ? triggerRef : null}
                   type="button"
                   className="flex items-center justify-center w-8 h-8 rounded-md border-0 bg-transparent text-gray-400 hover:bg-gray-700 transition-colors"
                   onClick={(e) => {
@@ -109,33 +121,41 @@ export function UserList({
                 >
                   <MoreVertical size={20} />
                 </button>
-                {isMenuOpen && (
-                  <div className="absolute top-full right-0 mt-1 min-w-[120px] bg-gray-800 border border-gray-600 rounded-lg shadow-xl z-10 overflow-hidden">
-                    <button
-                      type="button"
-                      className="flex items-center gap-2 w-full px-3 py-2.5 text-left text-sm border-0 bg-transparent text-gray-200 hover:bg-gray-700 transition-colors"
-                      onClick={() => {
-                        setUserToEdit(user)
-                        setUserToView(null)
-                        setMenuOpenForId(null)
-                      }}
+                {isMenuOpen &&
+                  menuPosition &&
+                  createPortal(
+                    <div
+                      ref={menuRef}
+                      className="fixed min-w-[120px] bg-gray-800 border border-gray-600 rounded-lg shadow-xl z-[100] overflow-hidden"
+                      style={{ top: menuPosition.top, left: menuPosition.left }}
+                      onClick={(e) => e.stopPropagation()}
                     >
-                      <Pencil size={14} />
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      className="flex items-center gap-2 w-full px-3 py-2.5 text-left text-sm border-0 bg-transparent text-red-400 hover:bg-gray-700 transition-colors"
-                      onClick={() => {
-                        setUserToDelete(user)
-                        setMenuOpenForId(null)
-                      }}
-                    >
-                      <Trash2 size={14} />
-                      Delete
-                    </button>
-                  </div>
-                )}
+                      <button
+                        type="button"
+                        className="flex items-center gap-2 w-full px-3 py-2.5 text-left text-sm border-0 bg-transparent text-gray-200 hover:bg-gray-700 transition-colors"
+                        onClick={() => {
+                          setUserToEdit(user)
+                          setUserToView(null)
+                          setMenuOpenForId(null)
+                        }}
+                      >
+                        <Pencil size={14} />
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        className="flex items-center gap-2 w-full px-3 py-2.5 text-left text-sm border-0 bg-transparent text-red-400 hover:bg-gray-700 transition-colors"
+                        onClick={() => {
+                          setUserToDelete(user)
+                          setMenuOpenForId(null)
+                        }}
+                      >
+                        <Trash2 size={14} />
+                        Delete
+                      </button>
+                    </div>,
+                    document.body
+                  )}
               </div>
             </div>
           )

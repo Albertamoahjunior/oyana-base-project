@@ -1,4 +1,4 @@
-import type { User, ListResponse, CreateUserPayload, UpdateUserPayload } from '../types/user'
+import type { User, ListResponse, CreateUserPayload, CreateUserResponse, UpdateUserPayload, UpdateUserResponse } from '../types/user'
 
 const baseUrl = (() => {
   const url = import.meta.env.VITE_SERVICE_API_URL || 'https://reqres.in/api'
@@ -42,15 +42,32 @@ export async function fetchUser(id: number): Promise<User> {
   return data.data
 }
 
-export async function createUser(payload: CreateUserPayload): Promise<{ id: string }> {
-  return request<{ id: string }>('', {
+const DEFAULT_AVATAR = 'https://api.dicebear.com/7.x/avataaars/svg?seed=default'
+
+function toUser(response: CreateUserResponse, payload: CreateUserPayload): User {
+  if ('email' in response && 'first_name' in response && 'last_name' in response && 'avatar' in response) {
+    return { ...response, id: Number(response.id) }
+  }
+  const id = typeof response.id === 'string' ? Number(response.id) : response.id
+  return {
+    id,
+    email: payload.email,
+    first_name: payload.first_name,
+    last_name: payload.last_name,
+    avatar: DEFAULT_AVATAR,
+  }
+}
+
+export async function createUser(payload: CreateUserPayload): Promise<User> {
+  const data = await request<CreateUserResponse>('', {
     method: 'POST',
     body: JSON.stringify(payload),
   })
+  return toUser(data, payload)
 }
 
-export async function updateUser(id: number, payload: UpdateUserPayload): Promise<void> {
-  await request<{ updatedAt?: string }>(`/${id}`, {
+export async function updateUser(id: number, payload: UpdateUserPayload): Promise<UpdateUserResponse> {
+  return request<UpdateUserResponse>(`/${id}`, {
     method: 'PATCH',
     body: JSON.stringify(payload),
   })

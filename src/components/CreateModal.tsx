@@ -1,30 +1,34 @@
 import { useState } from 'react'
 import { Button } from './Button'
 import { Input } from './Input'
+import type { CreateUserPayload } from '../types/user'
 
 interface CreateModalProps {
   open: boolean
   onClose: () => void
-  onSubmit: (name: string, job: string) => void | Promise<void>
+  onSubmit: (payload: CreateUserPayload) => void | Promise<void>
 }
 
 export function CreateModal({ open, onClose, onSubmit }: CreateModalProps) {
-  const [name, setName] = useState('')
-  const [job, setJob] = useState('')
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
+  const [email, setEmail] = useState('')
 
   if (!open) return null
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    await onSubmit(name, job)
-    setName('')
-    setJob('')
+    await onSubmit({ first_name: firstName, last_name: lastName, email })
+    setFirstName('')
+    setLastName('')
+    setEmail('')
     onClose()
   }
 
   function handleClose() {
-    setName('')
-    setJob('')
+    setFirstName('')
+    setLastName('')
+    setEmail('')
     onClose()
   }
 
@@ -40,17 +44,24 @@ export function CreateModal({ open, onClose, onSubmit }: CreateModalProps) {
         <h2 className="m-0 mb-4 text-xl font-semibold text-gray-100">Add user</h2>
         <form onSubmit={handleSubmit}>
           <Input
-            label="Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Full name"
+            label="First name"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            placeholder="First name"
             required
           />
           <Input
-            label="Job"
-            value={job}
-            onChange={(e) => setJob(e.target.value)}
-            placeholder="Job title"
+            label="Last name"
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+            placeholder="Last name"
+            required
+          />
+          <Input
+            label="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email"
             required
           />
           <div className="flex gap-3 justify-end mt-4">

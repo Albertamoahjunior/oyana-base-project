@@ -15,11 +15,23 @@ export interface ListResponse {
 }
 
 export interface CreateUserPayload {
-  name: string
-  job: string
+  first_name: string
+  last_name: string
+  email: string
 }
 
 export interface UpdateUserPayload {
-  name?: string
-  job?: string
+  first_name?: string
+  last_name?: string
+  email?: string
 }
+
+export interface UpdateUserResponse {
+  first_name: string
+  last_name: string
+  email: string
+  updatedAt: string
+}
+
+/** API create user response (e.g. 201). May be full User or just id. */
+export type CreateUserResponse = User | { id: number | string }

@@ -6,6 +6,7 @@ import { UserDetailsModal } from './components/UserDetailsModal'
 import { CreateModal } from './components/CreateModal'
 import { EditModal } from './components/EditModal'
 import { DeleteDialog } from './components/DeleteDialog'
+import type { CreateUserPayload, UpdateUserPayload } from './types/user'
 
 function App() {
   const [createModalOpen, setCreateModalOpen] = useState(false)
@@ -27,12 +28,12 @@ function App() {
     deleteUser,
   } = useUser()
 
-  async function handleCreateSubmit(name: string, job: string) {
-    await createUser({ name, job })
+  async function handleCreateSubmit(payload: CreateUserPayload) {
+    await createUser(payload)
     setCreateModalOpen(false)
   }
 
-  async function handleEditSubmit(id: number, payload: { name: string; job: string }) {
+  async function handleEditSubmit(id: number, payload: UpdateUserPayload) {
     await updateUser(id, payload)
     setUserToEdit(null)
   }

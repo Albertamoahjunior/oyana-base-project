@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { Button } from './Button'
 import { Input } from './Input'
 import type { User } from '../types/user'
+import type { UpdateUserPayload } from '../types/user'
 
 interface EditModalProps {
   open: boolean
   user: User | null
   onClose: () => void
-  onSubmit: (id: number, payload: { name: string; job: string }) => void | Promise<void>
+  onSubmit: (id: number, payload: UpdateUserPayload) => void | Promise<void>
 }
 
 function EditForm({
@@ -17,14 +18,15 @@ function EditForm({
 }: {
   user: User
   onClose: () => void
-  onSubmit: (id: number, payload: { name: string; job: string }) => void | Promise<void>
+  onSubmit: (id: number, payload: UpdateUserPayload) => void | Promise<void>
 }) {
-  const [name, setName] = useState(() => `${user.first_name} ${user.last_name}`.trim())
-  const [job, setJob] = useState('')
+  const [firstName, setFirstName] = useState(() => user.first_name)
+  const [lastName, setLastName] = useState(() => user.last_name)
+  const [email, setEmail] = useState(() => user.email)
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    await onSubmit(user.id, { name, job })
+    await onSubmit(user.id, { first_name: firstName, last_name: lastName, email })
     onClose()
   }
 
@@ -33,23 +35,25 @@ function EditForm({
       <h2 className="m-0 mb-4 text-xl font-semibold text-gray-100">Edit user</h2>
       <form onSubmit={handleSubmit}>
         <Input
-          label="Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Full name"
+          label="First name"
+          value={firstName}
+          onChange={(e) => setFirstName(e.target.value)}
+          placeholder="First name"
           required
         />
         <Input
-          label="Job"
-          value={job}
-          onChange={(e) => setJob(e.target.value)}
-          placeholder="Job title"
+          label="Last name"
+          value={lastName}
+          onChange={(e) => setLastName(e.target.value)}
+          placeholder="Last name"
+          required
         />
         <Input
           label="Email"
-          value={user.email}
-          onChange={() => {}}
-          disabled
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email"
+          required
         />
         <div className="flex gap-3 justify-end mt-4">
           <Button type="button" variant="secondary" onClick={onClose}>
